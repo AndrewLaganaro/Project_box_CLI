@@ -1,0 +1,142 @@
+{
+  "header": "📦 Project_box CLI\n📦 Uso: Project_box_cli <Projeto> <Comando> <Opções>\n",
+
+  "commands": "💻🐍  Ambiente Python\n   🛠️  Build_python_local   -> Cria/atualiza ambiente local da aplicação + ambiente mínimo de deploy (Pré-build)\n   🤖 Build_python_robot   -> Cria/atualiza ambiente de aplicação dentro do container Docker\n\n💻🐳  Dev e Deploy Docker\n   📦 Build_docker         -> Constrói a imagem Docker\n   🚀 Launch_docker        -> Sobe o container local (Linux/WSL/Windows)\n   🧪 Clean_experiments    -> Remove containers, imagens de build e datasets locais\n\n💻📊  Dados\n   💾 Build_data           -> Executa o pipeline de dados\n\n💻⚡  Atalhos\n   ⚡ Engage_hyperdrive    -> Pipeline completo infra: Build_python_local → Build_docker → Launch_docker\n\n💻📝  Desenvolvimento local\n   🐍 Python               -> Ativa ambiente Python da aplicação ou de Pré-build no Terminal\n   📝 Add_help             -> Cria/edita o resumo específico do projeto\n   ⚙️  Config               -> Configura paths do projeto (Compose_path, Requirements_path, Requirements_snap, Server_entry, e paths dos scripts de Build/)\n   🖥️  Server_local         -> Inicializa o servidor local via Environment/Config.json (Auto Win/Linux)\n\n💻☁️  Deploy e Produção\n   🤖 Server_robot         -> Boot manual do servidor num Linux já provisionado (container Docker, WSL, ou exec numa instância em Cloud/Azure)\n",
+
+  "Build_python_local": {
+    "desc": "Cria/atualiza ambiente local da aplicação + ambiente mínimo de deploy (Pré-build)",
+    "usage": "Project_box_cli <Projeto> Build_python_local",
+    "options": {}
+  },
+  "Build_python_robot": {
+    "desc": "Cria/atualiza ambiente de aplicação dentro do container Docker",
+    "usage": "Project_box_cli <Projeto> Build_python_robot",
+    "options": {}
+  },
+  "Build_docker": {
+    "desc": "Constrói a imagem Docker",
+    "usage": "Project_box_cli <Projeto> Build_docker",
+    "options": {}
+  },
+  "Launch_docker": {
+    "desc": "Sobe o container local (Linux/WSL/Windows)",
+    "usage": "Project_box_cli <Projeto> Launch_docker [--env Dev|Prod]",
+    "options": {
+      "--env Dev":  "Sobe direto em Dev",
+      "--env Prod": "Sobe direto em Prod",
+      "(sem flag)": "Menu interativo: 1️⃣ Dev  2️⃣ Prod"
+    }
+  },
+  "Clean_experiments": {
+    "desc": "Remove containers, imagens de build e datasets locais",
+    "usage": "Project_box_cli <Projeto> Clean_experiments [--yes]",
+    "options": {
+      "--yes":      "Confirma limpeza direto, sem menu",
+      "(sem flag)": "Menu interativo: 1️⃣ Sim  2️⃣ Não"
+    }
+  },
+  "Build_data": {
+    "desc": "Executa o pipeline de dados (ETL adaptável por stage, arquitetura medallion)",
+    "usage": "Project_box_cli <Projeto> Build_data --mode <train|prod> [--stage N] [--reload] [--concurrency N] [--specs '[...]']",
+    "options": {
+      "--mode train":     "Modo de treino do pipeline — inner join, só linhas rotuladas",
+      "--mode prod":      "Modo de produção do pipeline — left join, preserva placeholders",
+      "--stage N":        "Roda só o stage N (0-5), assumindo cache dos anteriores. Stage 5 requer --specs",
+      "--reload":         "Ignora cache do stage indicado e reprocessa do zero",
+      "--concurrency N":  "Paralelismo para chamadas LLM async no stage 5 (default: 30)",
+      "--specs '[...]'":  "Specs do stage — conteúdo livre (número, coluna, path, instrução...); padrão lista JSON. Obrigatório com --stage 5"
+    }
+  },
+  "Engage_hyperdrive": {
+    "desc": "Pipeline completo de infra: Build_python_local → Build_docker → Launch_docker --env Prod. Não toca dados nem DB.",
+    "usage": "Project_box_cli <Projeto> Engage_hyperdrive [--env Dev|Prod]",
+    "options": {
+      "--env Prod": "Sobe em Prod ao final (padrão)",
+      "--env Dev":  "Sobe em Dev ao final"
+    }
+  },
+  "Server_local": {
+    "desc": "Inicializa o servidor local via Environment/Config.json (Auto Win/Linux)",
+    "usage": "Project_box_cli <Projeto> Server_local [--env Dev|Prod]",
+    "options": {
+      "--env Dev":  "Sobe direto em Dev",
+      "--env Prod": "Sobe direto em Prod",
+      "(sem flag)": "Usa o run_env definido em Environment/Config.json"
+    }
+  },
+  "Server_robot": {
+    "desc": "Boot manual do servidor dentro de um Linux ja provisionado (container Docker/WSL, ou exec numa instancia em Cloud/Azure). Env vars ja injetadas pela plataforma/compose — nao usa Config.json. O CMD do Dockerfile roda Startup.sh direto (nao passa por este comando); serve so para (re)start manual.",
+    "usage": "Project_box_cli <Projeto> Server_robot",
+    "options": {}
+  },
+  "Python": {
+    "desc": "Gerencia ambientes Python do projeto (App, Snap, List, --down)",
+    "usage": "Project_box_cli <Projeto> Python <App|Snap|List|--down>",
+    "options": {
+      "🐍  App":    "Ativa a venv da aplicação",
+      "⚡  Snap":   "Ativa a venv de Pré-build",
+      "📋  List":   "Lista os ambientes disponíveis (App e Snap)",
+      "🗑️   --down": "Desativa o ambiente ativo na janela"
+    }
+  },
+  "Add_help": {
+    "desc": "Cria/edita o resumo específico do projeto (Projects_resume.json)",
+    "usage": "Project_box_cli <Projeto> Add_help --type | --file <path>",
+    "options": {
+      "--type":        "Abre o nano para digitar/editar o conteúdo (pré-carregado se já existir)",
+      "--file <path>": "Sobrescreve o conteúdo com o texto de um arquivo .txt ou .md"
+    }
+  },
+  "Config": {
+    "desc": "Configura paths por projeto (Compose_path, Requirements_path, Requirements_snap, Server_entry, Workspace_setup_path, Startup_path, Pipeline_service_path). Chave não configurada usa o default hardcoded — nenhum projeto é obrigado a rodar isso.",
+    "usage": "Project_box_cli <Projeto> Config [--set Chave=Valor ...] [--unset Chave ...]",
+    "options": {
+      "--set Chave=Valor": "Define um override (repetível). Chaves válidas: Compose_path, Requirements_path, Requirements_snap, Server_entry, Workspace_setup_path, Startup_path, Pipeline_service_path",
+      "--unset Chave":     "Remove um override, volta ao padrão (repetível)",
+      "(sem flags)":       "Mostra a config efetiva (padrão + overrides) do projeto"
+    }
+  },
+  "Add": {
+    "desc": "Registra projetos no Project_box. Paths devem ser sempre entre aspas.",
+    "usage": "Project_box_cli Add --repos <path ou lista>",
+    "options": {
+      "--repos \"/raiz\"":                  "Um projeto — path entre aspas duplas",
+      "--repos '[\"raizA\", \"raizB\"]'":  "Múltiplos — lista JSON, aspas simples no exterior"
+    }
+  },
+  "Init": {
+    "desc": "Cria SÓ a estrutura externa (sibling de Code/) antes de existir um projeto — hoje, Logs/. Não cria Project.toml, não copia scaffold, não registra nada na CLI.",
+    "usage": "Project_box_cli Init [--path <dir>]",
+    "options": {
+      "--path <dir>": "Pasta destino do projeto dentro de Code/ (default: cwd) — Logs/ é criado 2 níveis acima daí"
+    }
+  },
+  "Init Repo": {
+    "desc": "Clona um repositório git pra dentro de Code/<nome> e cria o Project.toml — só isso, por padrão. Com --setup, também copia o scaffold Build/ + exemplo Docker e registra na CLI.",
+    "usage": "Project_box_cli Init Repo --repo <url> [--path <dir>] [--name <nome>] [--setup]",
+    "options": {
+      "--repo <url>": "URL git a clonar (obrigatório)",
+      "--path <dir>": "Pasta destino do clone (default: nome do repo extraído da URL, no cwd)",
+      "--name <nome>": "[Project].Name (default: nome da pasta)",
+      "--setup":    "Além do clone + .toml, copia o scaffold Build/ e os arquivos de exemplo e registra na CLI"
+    }
+  },
+  "Remove": {
+    "desc": "Remove um projeto do registry do Project_box",
+    "usage": "Project_box_cli Remove [<nome>]",
+    "options": {
+      "<nome>":     "Nome do projeto a remover (direto)",
+      "(sem nome)": "Lista projetos numerados + seleção interativa"
+    }
+  },
+  "List": {
+    "desc": "Lista projetos registrados nesta CLI",
+    "usage": "Project_box_cli List",
+    "options": {}
+  },
+  "Help": {
+    "desc": "Mostra a ajuda geral",
+    "usage": "Project_box_cli Help  |  Project_box_cli <Projeto> Help",
+    "options": {}
+  }
+}

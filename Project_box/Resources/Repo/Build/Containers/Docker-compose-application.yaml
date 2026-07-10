@@ -1,0 +1,36 @@
+# Docker-compose-application.yaml — exemplo mínimo gerado por 'Project_box_cli Init'
+# (Build/Containers/). Um único serviço, só o volume Logs/ (sibling de Code/, criado
+# pelo Init) + o suficiente pra provar Build_docker + Launch_docker de ponta a ponta.
+# Troque pelo compose real do seu projeto (pode ter vários serviços, mais volumes,
+# rede, etc. — ver Config --set Compose_path se quiser apontar pra outro arquivo).
+
+name: project_box_example
+
+services:
+  app:
+    build:
+      # context = root do projeto (compose mora em Build/Containers/)
+      context: ../..
+      dockerfile: Build/Containers/Dockerfile
+      # target: dev-test (padrão, testado) | published (documentado, ainda não testável)
+      target: dev-test
+      args:
+        # Nome do projeto (Project.toml [Project].Name) — injetado pelo Docker_Server
+        Project_Name: ${PROJECT_NAME:-project}
+
+    container_name: ${PROJECT_NAME:-project}-example
+
+    ports:
+      - "${PORT:-8000}:${PORT:-8000}"
+
+    volumes:
+      # Logs/ mora sibling de Code/ (raiz do projeto) — ver Init/Init Repo.
+      - ${LOGS_DEV:-../../../../Logs}:/Project/Logs:rw
+
+    environment:
+      # Credenciais/config injetadas em runtime — nunca entram na imagem
+      - HOST=${HOST}
+      - PORT=${PORT}
+      - RUN_ENV=${RUN_ENV}
+
+    restart: "no"

@@ -1,0 +1,44 @@
+[Project]
+Name = "project"
+Version = "0.1.0"
+Description = "Projeto de exemplo gerenciado pela CLI Project_box"
+Python_version = "3.13"
+Authors = "Seu Nome <voce@exemplo.com>"
+
+[Project.Urls]
+Deploy = ""
+Wiki = ""
+
+[Application_env]
+Status = "pending"
+
+[Pre_build_env]
+Status = "pending"
+
+[Build_stage]
+# 🧹 Pastas usadas SÓ para buildar a imagem — não são executadas pela aplicação, por isso saem no runtime.
+# Paths relativos à raiz do projeto (= WORKDIR /Project/Code no container).
+# Fonte única — o Docker_Server lê isto e injeta como build-args do compose.
+#   Prod_strip → rm sempre (prod e dev): build-time puro (venv + pipx já no sistema)
+#   Dev_only   → usadas só no build da camada dev: strip no prod, preservadas no dev (Keep_dev_tooling)
+Prod_strip = ["Build/Languages", "Build/Workspace", "Build/Tools"]
+Dev_only   = ["Build/Terminal"]
+
+[Starter]
+Entry  = "Project_box_cli project Build_python_local"
+Server = "Project_box_cli project Server_boot_local"
+Docs   = ""
+
+[Options]
+Build_python_local = "🛠️  Cria/atualiza ambiente local da aplicação + ambiente mínimo de deploy"
+Build_python_robot = "🤖 Cria/atualiza ambiente no modo Docker/CI"
+Build_docker       = "🐳 Constrói a imagem Docker [sem credenciais]"
+Run_docker         = "🐳 Sobe o container local"
+Clean_experiments  = "🗑️  Remove containers e imagens do projeto + datasets locais"
+Server_boot_local  = "🚀 Auto Win/Linux — Inicializa o servidor local via config.json"
+Server_boot_robot  = "🤖 Inicializa o servidor no container"
+Server_boot_azure  = "☁️  Inicializa o servidor na Azure"
+Python_env         = "🐍 Dev-tool: Ativa a venv da aplicação"
+Snap               = "⚡ Dev/Prod-Tool: Ativa a venv de pré-build"
+List               = "📋 Lista projetos ativos nesta CLI"
+Help               = "📋 Mostra esta ajuda"

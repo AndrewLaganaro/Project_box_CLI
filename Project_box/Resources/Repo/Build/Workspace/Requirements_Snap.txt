@@ -1,0 +1,4 @@
+# Requirements_Snap.txt — dependências do ambiente Snap (pré-build/Cloud).
+# pyyaml deixou de ser necessário aqui: Build/Server/Docker_Server.py agora roda
+# CLI-only, com o interpretador da própria CLI (sys.executable), não com este venv.
+# Adicione aqui as dependências mínimas que o SEU pipeline de pré-build precisar.

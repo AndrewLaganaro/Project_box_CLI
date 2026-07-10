@@ -1,0 +1,6 @@
+# Requirements.txt — dependências do ambiente de aplicação (venv <Projeto>_env).
+# Scaffold gerado por 'Project_box_cli Init' — adicione as dependências reais do
+# seu projeto aqui. 'pandas' vem por causa do Services/Pipeline_service.py de
+# exemplo (Build_data) — remova se trocar por um pipeline real sem essa dependência.
+
+pandas

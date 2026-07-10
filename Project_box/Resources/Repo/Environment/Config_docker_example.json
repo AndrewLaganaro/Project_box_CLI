@@ -1,0 +1,20 @@
+{
+    "host": "0.0.0.0",
+    "port": 8000,
+    "log_level": "INFO",
+    "model": "example-model",
+    "agent_name": "example-agent",
+    "llm_api_url": "http://example.local",
+    "llm_api_key": "dummy-key",
+    "max_tokens": 512,
+    "langgraph_history": false,
+    "a2a_targets": {},
+    "db_path": "Datasets/example.db",
+    "db_table": "example",
+    "logs_dev": "",
+    "hf_token": "",
+    "environments": {
+        "Dev": {},
+        "Prod": {}
+    }
+}

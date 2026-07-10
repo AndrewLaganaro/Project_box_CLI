@@ -1,0 +1,8 @@
+✨ Comandos disponíveis - Project_box CLI - Build
+
+   make 🔨 Forge_box      -> Forja a box no sistema (pipx install) + polimento
+   make 🔥 Reforge_box    -> Refunde a box (drop → forge → glimpse)
+   make ✨ Polish_box     -> Pole os resíduos de build (build/, *.egg-info)
+   make 🔍 Glimpse_box    -> Espia a instalação (pipx list + which)
+   make 🗑️  Drop_box       -> Descarta a box do sistema (pipx uninstall)
+   make 📋 Help           -> Mostra esta ajuda

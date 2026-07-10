@@ -1,0 +1,21 @@
+[project]
+name = "project-box-cli"
+version = "0.1.0"
+description = "CLI de build multi-projeto (orquestra ambientes Python, Docker e servidor)"
+requires-python = ">=3.11"
+dependencies = ["pyyaml"]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["Project_box*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+Project_box = ["Resources/**/*.sh", "Resources/**/*.toml", "Resources/**/*.json", "Resources/**/*.py", "Resources/**/*.txt", "Resources/**/*.yaml", "Resources/**/Dockerfile", "Resources/**/*.dockerignore", "Build/**/*.sh", "Build/**/*.json"]
+
+[project.scripts]
+Project_box_cli = "Project_box.Cli.Project_box_cli:entrypoint"

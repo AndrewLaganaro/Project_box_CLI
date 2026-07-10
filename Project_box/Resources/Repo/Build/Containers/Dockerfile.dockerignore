@@ -1,0 +1,28 @@
+# Dockerfile.dockerignore — acompanha o Dockerfile (BuildKit: <dockerfile>.dockerignore).
+# Paths relativos à ROOT DO CONTEXTO (raiz do projeto), não a esta pasta.
+
+# Project.toml do HOST guarda o Status ("done") do venv já criado no host —
+# se copiado pra imagem, Workspace_setup.py acha que o venv já existe lá dentro
+# (que não existe, filesystem novo) e pula a criação -> build quebra.
+# Sem Project.toml, o setup roda "do zero" corretamente (fallback: nome da pasta).
+Project.toml
+
+# config com credenciais — injetado via env-file em runtime (nunca entra na imagem)
+Environment/Config_docker.json
+Environment/*.env
+
+# freeze per-environment do host — o build instala do Requirements.txt baseline
+requirements_full.txt
+
+# Build/Containers host-only — nunca precisa estar dentro do container
+Build/Containers/
+
+# caches Python
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/.pytest_cache/
+
+# IDEs
+.vscode/
